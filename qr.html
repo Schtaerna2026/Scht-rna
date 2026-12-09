@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="de-CH">
+<head>
+<meta charset="utf-8">
+<title>Schtärna – QR-Code zum Flyer und Konzertprogramm</title>
+<meta name="claude:search" content="Druckbares A4-Blatt in Nachtblau mit grossem QR-Code, der zum mobilen Konzertprogramm von «Schtärna – Liedär wa d’Nacht erhellund» führt. Zum Aushängen oder Auflegen bei den Konzerten.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;1,700&family=Inter:wght@400;600&display=swap">
+<style>
+:root{--night:#121b3e;--gold:#e8c46c;color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box}
+@page{size:A4;margin:0}
+html,body{margin:0;background:var(--night);color:#fff;font:16px/1.5 Inter,system-ui,sans-serif;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+main{min-height:100vh;max-width:36rem;margin:0 auto;padding:2.5rem 1.4rem;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
+h1{font:italic 700 clamp(3rem,14vw,5rem)/1 "Source Serif 4",Georgia,serif;margin:0}
+.sub{font:400 1.4rem/1.3 "Source Serif 4",Georgia,serif;color:var(--gold);margin:.7rem 0 2rem}
+#qr{background:#fff;padding:1.2rem;border-radius:.7rem;line-height:0;width:min(78vw,20rem)}
+#qr svg,#qr img{width:100%;height:auto}
+h2{font:600 1.6rem/1.2 Inter,sans-serif;margin:2rem 0 .3rem;color:var(--gold)}
+p{margin:0;font-size:1.05rem}
+</style>
+</head>
+<body>
+<main>
+<h1>Schtärna</h1>
+<p class="sub">Liedär wa d’Nacht erhellund</p>
+<div id="qr" role="img" aria-label="QR-Code zum Flyer und Konzertprogramm"></div>
+<h2>Flyer und Konzertprogramm</h2>
+<p>QR-Code mit der Handykamera scannen</p>
+<p style="margin-top:1.4rem;color:#a9b6d3;font-size:.95rem">19. Dezember 2026, Pfarrkirche Brig<br>20. Dezember 2026, Pfarrkirche Ried-Brig</p>
+</main>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js"></script>
+<script>
+// ▶ Ziel des QR-Codes: die mobile Programmseite
+var QR_URL = location.href.split("#")[0].split("?")[0].replace(/[^\/]*$/, "");
+try{
+  var q = qrcode(0, "M"); q.addData(QR_URL); q.make();
+  document.getElementById("qr").innerHTML = q.createSvgTag({cellSize:4, margin:0, scalable:true});
+}catch(e){
+  document.getElementById("qr").innerHTML = '<span style="color:#121b3e;line-height:1.4;display:block;word-break:break-all">'+QR_URL+'</span>';
+}
+</script>
+</body>
+</html>
